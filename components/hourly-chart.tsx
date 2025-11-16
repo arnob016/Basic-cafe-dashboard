@@ -20,7 +20,7 @@ export function HourlyChart({ data }: HourlyChartProps) {
   return (
     <div className="bg-white rounded-2xl p-6 shadow-sm border border-cream smooth-transition card-hover-lift">
       <div>
-        <h2 className="text-lg font-semibold text-dark-gray">Hourly Sales</h2>
+        <h2 className="text-lg font-semibold text-dark-gray">Hourly Sales 💸</h2>
         <p className="text-sm text-muted-foreground mt-1">
           Revenue throughout the day
         </p>

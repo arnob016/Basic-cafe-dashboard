@@ -12,8 +12,8 @@ export function OrderTypeChart({ data }: OrderTypeChartProps) {
   return (
     <div className="bg-white rounded-2xl p-6 shadow-sm border border-cream h-full flex flex-col">
       <div>
-        <h2 className="text-lg font-semibold text-dark-gray">Order Types</h2>
-        <p className="text-sm text-muted-foreground mt-1">Distribution today</p>
+        <h2 className="text-lg font-semibold text-dark-gray">Order Types 🍵</h2>
+        <p className="text-sm text-muted-foreground mt-1">Distribution today </p>
       </div>
 
       <div className="mt-6 flex-1 flex items-center justify-center">

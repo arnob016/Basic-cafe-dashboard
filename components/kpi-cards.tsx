@@ -8,7 +8,7 @@ interface KpiCardsProps {
     peakHour: string;
     topCategory: string;
   };
-  salesTrend: 'up' | 'down';
+  salesTrend: 'up ⬆️' | 'down ⬇️';
   salesChangePercent: string;
 }
 
@@ -19,7 +19,7 @@ export function KpiCards({
 }: KpiCardsProps) {
   const cards = [
     {
-      label: 'Total Sales',
+      label: 'Total Sales 💼',
       value: `$${data.totalSales.toFixed(2)}`,
       subValue: `+${salesChangePercent}%`,
       trend: salesTrend,

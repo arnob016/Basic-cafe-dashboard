@@ -220,7 +220,7 @@ export function CafeDashboard() {
           <OrderTypeChart data={data.orderTypes} />
         </div>
 
-        {/* Top Selling Items */}
+        {/* Best-Selling Items Today */}
         <TopSellingItems items={filteredItems} />
 
         {/* Recent Orders */}

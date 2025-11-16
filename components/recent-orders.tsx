@@ -27,7 +27,7 @@ export function RecentOrders({ orders }: RecentOrdersProps) {
       <div className="mb-6">
         <h2 className="text-lg font-semibold text-dark-gray">Recent Orders</h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Latest transactions from today
+          Latest transactions from : Today
         </p>
       </div>
 

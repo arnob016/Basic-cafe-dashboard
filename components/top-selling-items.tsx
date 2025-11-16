@@ -15,9 +15,9 @@ export function TopSellingItems({ items }: TopSellingItemsProps) {
   return (
     <div className="bg-white rounded-2xl p-6 shadow-sm border border-cream smooth-transition">
       <div className="mb-6">
-        <h2 className="text-lg font-semibold text-dark-gray">Top Selling Items</h2>
+        <h2 className="text-lg font-semibold text-dark-gray">Best-Selling Items Today</h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Best performing products today
+          Check out the hot items today 🔥☕
         </p>
       </div>
 
