@@ -1,0 +1,117 @@
+'use client';
+
+import { useCafeData } from '@/hooks/use-cafe-data';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { RotateCcw } from 'lucide-react';
+
+export default function AdminDashboard() {
+  const { data, resetData } = useCafeData();
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-3xl font-bold text-dark-gray">Admin Dashboard</h1>
+        <p className="text-muted-foreground mt-2">
+          Manage all café dashboard data and settings
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Total Sales</CardTitle>
+            <CardDescription>Today's revenue</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <p className="text-3xl font-bold text-coffee-brown">
+              ${data.dailyStats.totalSales.toFixed(2)}
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Total Orders</CardTitle>
+            <CardDescription>Orders placed today</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <p className="text-3xl font-bold text-coffee-brown">
+              {data.dailyStats.totalOrders}
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Products</CardTitle>
+            <CardDescription>In catalog</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <p className="text-3xl font-bold text-coffee-brown">
+              {data.topItems.length}
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Quick Actions</CardTitle>
+          <CardDescription>Manage dashboard content</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <a
+              href="/admin/kpi"
+              className="p-4 border border-cream rounded-lg hover:bg-cream/50 transition-colors"
+            >
+              <p className="font-semibold text-dark-gray">Edit KPI Metrics</p>
+              <p className="text-sm text-muted-foreground">
+                Update sales, orders, and performance data
+              </p>
+            </a>
+            <a
+              href="/admin/hourly"
+              className="p-4 border border-cream rounded-lg hover:bg-cream/50 transition-colors"
+            >
+              <p className="font-semibold text-dark-gray">Manage Hourly Chart</p>
+              <p className="text-sm text-muted-foreground">
+                Adjust hourly sales and order trends
+              </p>
+            </a>
+            <a
+              href="/admin/orders"
+              className="p-4 border border-cream rounded-lg hover:bg-cream/50 transition-colors"
+            >
+              <p className="font-semibold text-dark-gray">Order Types</p>
+              <p className="text-sm text-muted-foreground">
+                Configure dine-in, takeaway, delivery split
+              </p>
+            </a>
+            <a
+              href="/admin/products"
+              className="p-4 border border-cream rounded-lg hover:bg-cream/50 transition-colors"
+            >
+              <p className="font-semibold text-dark-gray">Product Catalog</p>
+              <p className="text-sm text-muted-foreground">
+                Add, edit, or remove menu items
+              </p>
+            </a>
+          </div>
+
+          <div className="flex justify-end">
+            <Button
+              onClick={resetData}
+              variant="outline"
+              className="gap-2"
+            >
+              <RotateCcw className="w-4 h-4" />
+              Reset to Defaults
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
