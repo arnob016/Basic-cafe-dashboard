@@ -7,8 +7,8 @@ import { useState } from 'react';
 import { Trash2, Plus } from 'lucide-react';
 
 export default function ProductsPage() {
-  const { data, updateTopItems, deleteTopItem, addTopItem } = useCafeData();
-  const [items, setItems] = useState(data.topItems);
+  const { currentBranchData, updateTopItems, deleteTopItem, addTopItem } = useCafeData();
+  const [items, setItems] = useState(currentBranchData.topItems);
   const [showAdd, setShowAdd] = useState(false);
   const [newItem, setNewItem] = useState({
     name: '',
@@ -32,7 +32,7 @@ export default function ProductsPage() {
   const handleAddItem = () => {
     if (newItem.name) {
       const item = {
-        id: Math.max(...data.topItems.map((i) => i.id), 0) + 1,
+        id: Math.max(...currentBranchData.topItems.map((i) => i.id), 0) + 1,
         name: newItem.name,
         category: newItem.category,
         sold: newItem.sold,

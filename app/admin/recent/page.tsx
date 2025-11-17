@@ -7,8 +7,8 @@ import { useState } from 'react';
 import { Trash2, Plus } from 'lucide-react';
 
 export default function RecentOrdersPage() {
-  const { data, updateRecentOrders, deleteRecentOrder, addRecentOrder } = useCafeData();
-  const [orders, setOrders] = useState(data.recentOrders);
+  const { currentBranchData, updateRecentOrders, deleteRecentOrder, addRecentOrder } = useCafeData();
+  const [orders, setOrders] = useState(currentBranchData.recentOrders);
   const [showAdd, setShowAdd] = useState(false);
   const [newOrder, setNewOrder] = useState({
     id: '',

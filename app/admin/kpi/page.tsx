@@ -6,8 +6,8 @@ import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 
 export default function KPIPage() {
-  const { data, updateDailyStats } = useCafeData();
-  const [stats, setStats] = useState(data.dailyStats);
+  const { currentBranchData, updateDailyStats } = useCafeData();
+  const [stats, setStats] = useState(currentBranchData.dailyStats);
   const [saved, setSaved] = useState(false);
 
   const handleChange = (field: string, value: string) => {

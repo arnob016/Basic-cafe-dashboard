@@ -4,11 +4,10 @@ import { useCafeData } from '@/hooks/use-cafe-data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
-import { Trash2 } from 'lucide-react';
 
 export default function HourlyPage() {
-  const { data, updateHourlyData } = useCafeData();
-  const [hourly, setHourly] = useState(data.hourlyData);
+  const { currentBranchData, updateHourlyData } = useCafeData();
+  const [hourly, setHourly] = useState(currentBranchData.hourlyData);
   const [saved, setSaved] = useState(false);
 
   const handleChange = (index: number, field: string, value: string) => {

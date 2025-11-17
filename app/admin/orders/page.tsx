@@ -6,8 +6,8 @@ import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 
 export default function OrderTypesPage() {
-  const { data, updateOrderTypes } = useCafeData();
-  const [types, setTypes] = useState(data.orderTypes);
+  const { currentBranchData, updateOrderTypes } = useCafeData();
+  const [types, setTypes] = useState(currentBranchData.orderTypes);
   const [saved, setSaved] = useState(false);
 
   const handleChange = (index: number, field: string, value: string) => {

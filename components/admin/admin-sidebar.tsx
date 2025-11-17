@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BarChart3, Package, ShoppingCart, Settings, Home, PieChart, TrendingUp } from 'lucide-react';
+import { BarChart3, Package, ShoppingCart, Settings, Home, PieChart, TrendingUp, Users, PackageIcon } from 'lucide-react';
 
 const menuItems = [
   { label: 'Dashboard', href: '/', icon: Home },
@@ -11,6 +11,9 @@ const menuItems = [
   { label: 'Order Types', href: '/admin/orders', icon: PieChart },
   { label: 'Products', href: '/admin/products', icon: Package },
   { label: 'Recent Orders', href: '/admin/recent', icon: ShoppingCart },
+  { label: 'Team', href: '/admin/employees', icon: Users },
+  { label: 'Inventory', href: '/admin/inventory', icon: PackageIcon },
+  { label: 'Customers', href: '/admin/customers', icon: Users },
 ];
 
 export function AdminSidebar() {

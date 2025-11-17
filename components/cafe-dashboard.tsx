@@ -10,6 +10,10 @@ import { FilterControls } from './filter-controls';
 import { useCafeData } from '@/hooks/use-cafe-data';
 import Link from 'next/link';
 import { Settings } from 'lucide-react';
+import { BranchSelector } from './branch-selector';
+import { EmployeePerformance } from './employee-performance';
+import { CustomerInsights } from './customer-insights';
+import { InventoryStatus } from './inventory-status';
 
 const MOCK_DATA = {
   dailyStats: {
@@ -126,12 +130,12 @@ const MOCK_DATA = {
 };
 
 export function CafeDashboard() {
-  const { data } = useCafeData();
+  const { data, currentBranchData } = useCafeData();
   const [selectedDate, setSelectedDate] = useState('today');
   const [selectedCategory, setSelectedCategory] = useState('all');
 
   const filteredItems = useMemo(() => {
-    return data.topItems.filter((item) => {
+    return currentBranchData.topItems.filter((item) => {
       if (selectedCategory === 'all') return true;
       const categoryMap: Record<string, string> = {
         drinks: 'Drinks',
@@ -140,13 +144,13 @@ export function CafeDashboard() {
       };
       return item.category === categoryMap[selectedCategory];
     });
-  }, [selectedCategory, data.topItems]);
+  }, [selectedCategory, currentBranchData.topItems]);
 
   const salesTrend =
-    data.dailyStats.totalSales > data.dailyStats.yesterdaySales ? 'up' : 'down';
+    currentBranchData.dailyStats.totalSales > currentBranchData.dailyStats.yesterdaySales ? 'up' : 'down';
   const salesChangePercent = (
-    ((data.dailyStats.totalSales - data.dailyStats.yesterdaySales) /
-      data.dailyStats.yesterdaySales) *
+    ((currentBranchData.dailyStats.totalSales - currentBranchData.dailyStats.yesterdaySales) /
+      currentBranchData.dailyStats.yesterdaySales) *
     100
   ).toFixed(1);
 
@@ -156,15 +160,19 @@ export function CafeDashboard() {
         {/* Header with Admin Link */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <div className='flex items-center'>
+            <div className='flex items-center gap-3'>
               <img
                 src="/cafelogo1.png"        // <-- your logo path
                 alt="Cafe Logo"
                 className="h-14 w-auto" // adjust size as needed
               />
-              <h1 className="text-4xl md:text-5xl font-bold text-dark-gray">
-                Café Daily Overview
-              </h1></div>
+              <div>
+                <h1 className="text-4xl md:text-5xl font-bold text-dark-gray">
+                  Café Daily Overview
+                </h1>
+                <p className="text-sm text-primary font-medium mt-1">{currentBranchData.location}</p>
+              </div>
+            </div>
             <p className="text-muted-foreground mt-2">
               {new Date().toLocaleDateString('en-US', {
                 weekday: 'long',
@@ -173,27 +181,14 @@ export function CafeDashboard() {
               })}
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <BranchSelector />
             <div className='flex flex-col'>
               <div className="text-sm text-muted-foreground flex items-center gap-2">
                 <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
                 Live data • Last updated just now
               </div>
-              <div className="sm:ml-4 text-muted-foreground">
-                {new Date().toLocaleDateString('en-US', {
-                  weekday: 'long',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-              </div>
             </div>
-            {/* <Link
-              href="/admin"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-coffee-brown text-white rounded-lg hover:bg-opacity-90 smooth-transition btn-interactive text-sm font-medium"
-            >
-              <Settings className="w-4 h-4" />
-              Admin Panel
-            </Link> */}
           </div>
         </div>
 
@@ -207,7 +202,7 @@ export function CafeDashboard() {
 
         {/* KPI Cards */}
         <KpiCards
-          data={data.dailyStats}
+          data={currentBranchData.dailyStats}
           salesTrend={salesTrend}
           salesChangePercent={salesChangePercent}
         />
@@ -215,16 +210,23 @@ export function CafeDashboard() {
         {/* Charts Section */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2">
-            <HourlyChart data={data.hourlyData} />
+            <HourlyChart data={currentBranchData.hourlyData} />
           </div>
-          <OrderTypeChart data={data.orderTypes} />
+          <OrderTypeChart data={currentBranchData.orderTypes} />
         </div>
 
         {/* Best-Selling Items Today */}
         <TopSellingItems items={filteredItems} />
 
         {/* Recent Orders */}
-        <RecentOrders orders={data.recentOrders} />
+        <RecentOrders orders={currentBranchData.recentOrders} />
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <EmployeePerformance />
+          <CustomerInsights />
+        </div>
+
+        <InventoryStatus />
       </div>
     </div>
   );
